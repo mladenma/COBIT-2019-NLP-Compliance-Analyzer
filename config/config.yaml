@@ -1,0 +1,28 @@
+project:
+  name: Projekt_NLP_4
+  model_id: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  local_model_rel_dir: models/paraphrase-multilingual-MiniLM-L12-v2
+  normalization_version: v1_nfkc_ws
+
+segmentation:
+  mode: words_overlap
+  chunk_size_words: 140
+  overlap_words: 30
+  min_words: 25
+
+retrieval:
+  top_k: 5
+  query_block_size: 25
+  document_block_size: 250
+
+classification:
+  covered_threshold: 0.70
+  partial_threshold: 0.58
+  manual_review_margin: 0.03
+
+runtime:
+  device: cpu
+  batch_size: 4
+  torch_num_threads: 2
+  cache_embeddings: true
+  offline: true

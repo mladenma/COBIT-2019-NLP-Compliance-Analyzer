@@ -1,0 +1,21 @@
+# Python i virtualna okruženja
+__pycache__/
+*.py[cod]
+.venv/
+.venv-pack/
+.pytest_cache/
+
+# Velike datoteke modela, offline kotača i cachea
+models/
+wheels-win311-cpu/
+cache/
+cache_colab/
+*.npy
+*.parquet
+*.whl
+
+# OS i IDE datoteke
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

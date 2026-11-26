@@ -1,0 +1,11 @@
+sentence-transformers
+pandas
+openpyxl
+scikit-learn
+PyMuPDF
+python-docx
+PyYAML
+tqdm
+pytest
+pyarrow
+matplotlib
