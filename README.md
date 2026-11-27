@@ -107,44 +107,44 @@ Usporedba po COBIT 2019 domenama (Company 1 vs. Company 2):
 | **DSS** (*Management*) | 206 | **41,26 %** | **23,79 %** | **66,50 %** | **54,13 %** |
 | **MEA** (*Management*) | 109 | 56,88 % | 57,80 % | 77,98 % | 78,44 % |
 
-Najizraženije razlike između `Company 1` i `Company 2` vidljive su u operativno-implementacijskim domenama **BAI** (*Build, Acquire and Implement* i **DSS** (*Deliver, Service and Support*, što približno odgovara strukturi nedostajućih procedura u `Company 2`.
+Najizraženije razlike između `Company 1` i `Company 2` vidljive su u operativno-implementacijskim domenama **BAI** (*Build, Acquire and Implement)* i **DSS** (*Deliver, Service and Support*, što približno odgovara strukturi nedostajućih procedura u `Company 2`.
 
 ---
 
 ## 5\. Struktura repozitorija
 
 ```
-├── README.md                                  # Dokumentacija projekta i pregled rezultata
-├── LICENSE                                    # Licenca projekta
-├── .gitignore                                 # Isključivanje velikih binarnih datoteka (.venv, modeli, cache)
-├── requirements.txt                           # Popis Python ovisnosti
+├── README.md                                  	# Dokumentacija projekta i pregled rezultata
+├── LICENSE                                    	# Licenca projekta
+├── .gitignore                                 	# Isključivanje velikih binarnih datoteka (.venv, modeli, cache)
+├── requirements.txt                           	# Popis Python ovisnosti
 ├── config/
-│   └── config.yaml                            # Konfiguracija modela, segmentacije, pragova i CPU/RAM limita
+│   └── config.yaml                            	# Konfiguracija modela, segmentacije, pragova i CPU/RAM limita
 ├── src/
 │   ├── __init__.py
-│   ├── cobit_loader.py                        # Validacija i učitavanje COBIT_2019.xlsx + SHA-256 hashing
-│   ├── ingest_chunk.py                        # Ekstrakcija (PDF, DOCX, TXT), NFKC normalizacija i segmentacija
-│   ├── retrieval_pipeline.py                  # TF-IDF baseline, blokovski Top-K retrieval i klasifikacija
-│   └── run_local.py                           # Glavna CLI skripta za lokalno offline izvođenje i Excel izvoz
+│   ├── cobit_loader.py                        	# Validacija i učitavanje COBIT_2019.xlsx + SHA-256 hashing
+│   ├── ingest_chunk.py                        	# Ekstrakcija (PDF, DOCX, TXT), NFKC normalizacija i segmentacija
+│   ├── retrieval_pipeline.py                  	# TF-IDF baseline, blokovski Top-K retrieval i klasifikacija
+│   └── run_local.py                           	# Glavna CLI skripta za lokalno offline izvođenje i Excel izvoz
 ├── tests/
-│   ├── test_unit_pipeline.py                  # Jedinični testovi (normalizacija, overlap, Top-K, pragovi, TF-IDF)
-│   └── test_integration_e2e.py                # Integracijski end-to-end test (PDF/DOCX/TXT + lokalni model + Excel)
+│   ├── test_unit_pipeline.py                  	# Jedinični testovi (normalizacija, overlap, Top-K, pragovi, TF-IDF)
+│   └── test_integration_e2e.py                	# Integracijski end-to-end test (PDF/DOCX/TXT + lokalni model + Excel)
 ├── notebooks/
-│   └── Projekt_NLP_4_Colab.ipynb              # Razvojna Jupyter bilježnica iz Google Colaba
+│   └── Projekt_NLP_4_Colab.ipynb              	# Razvojna Jupyter bilježnica iz Google Colaba
 ├── docs/
-│   └── Upute_za_offline_implementaciju.pdf    # Tehnički priručnik za izradu Windows wheelhouse paketa i offline rad
+│   └── Off_Line_implementacija_Projekt_NLP_4.pdf   # Tehnički priručnik za izradu Windows wheelhouse paketa i offline rad
 ├── results/
-│   ├── COBIT_2019_analiza_demo.xlsx           # Izvještaj za demo skup (7 radnih listova)
-│   ├── COBIT_2019_analiza_company_1.xlsx      # Izvještaj za Company 1 (7 radnih listova)
-│   ├── COBIT_2019_analiza_company_2.xlsx      # Izvještaj za Company 2 (7 radnih listova)
-│   ├── usporedba_kompanija_domene.xlsx        # Komparativna tablica po domenama
-│   ├── gold_standard_sample.csv               # Uzorak za kalibraciju pragova
-│   ├── usporedba_domena_pokrivenost.png       # Grafikon striktne i ponderirane pokrivenosti po domenama
-│   ├── usporedba_statusa_kompanije.png        # Grafikon raspodjele statusa (1.202 aktivnosti)
+│   ├── COBIT_2019_analiza_demo.xlsx           	# Izvještaj za demo skup (7 radnih listova)
+│   ├── COBIT_2019_analiza_company_1.xlsx      	# Izvještaj za Company 1 (7 radnih listova)
+│   ├── COBIT_2019_analiza_company_2.xlsx      	# Izvještaj za Company 2 (7 radnih listova)
+│   ├── usporedba_kompanija_domene.xlsx        	# Komparativna tablica po domenama
+│   ├── gold_standard_sample.csv               	# Uzorak za kalibraciju pragova
+│   ├── usporedba_domena_pokrivenost.png       	# Grafikon striktne i ponderirane pokrivenosti po domenama
+│   ├── usporedba_statusa_kompanije.png        	# Grafikon raspodjele statusa (1.202 aktivnosti)
 │   └── screenshots/
-│       └── offline_demo_pokretanje.png        # Dokaz izvođenja na lokalnom Windows računalu bez mreže
+│       └── offline_demo_pokretanje.png        	# Dokaz izvođenja na lokalnom Windows računalu bez mreže
 └── presentation/
-    └── Projekt_NLP_4_Prezentacija.pdf         # Prezentacija projekta
+    └── Projekt_NLP_4_Prezentacija.pdf         	# Prezentacija projekta
 
 ```
 
@@ -165,7 +165,7 @@ Za offline rad model se jednokratno preuzima i sprema u lokalnu mapu `models/par
 1. **Kloniranje repozitorija i instalacija ovisnosti:**
 
 ```sh
-git clone https://github.com/<vase-korisnicko-ime>/COBIT-2019-NLP-Compliance-Analyzer.git
+git clone https://github.com/mladenma/COBIT-2019-NLP-Compliance-Analyzer.git
 cd COBIT-2019-NLP-Compliance-Analyzer
 python -m venv .venv
 # Windows:
@@ -173,20 +173,24 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-2. **Preuzimanje modela za lokalni offline rad (dok postoji pristup internetu):**
+Preuzimanje modela za lokalni offline rad (dok postoji pristup internetu):
 
 ```sh
 python -c "from sentence_transformers import SentenceTransformer; m = SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', device='cpu'); m.save('models/paraphrase-multilingual-MiniLM-L12-v2')"
 ```
 
-3. **Pokretanje jediničnih i integracijskih testova:**
+&nbsp;
+
+2. **Pokretanje jediničnih i integracijskih testova:**
 
 ```sh
 python -m compileall src tests
 pytest -v tests
 ```
 
-4. **Pokretanje analize nad odabranim skupom dokumenata:**
+&nbsp;
+
+3. **Pokretanje analize nad odabranim skupom dokumenata:**
 
 ```sh
 python src/run_local.py --company demo
