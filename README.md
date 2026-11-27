@@ -50,7 +50,7 @@ Sustav je razvijen i validiran nad tri sintetska skupa internih akata na hrvatsk
 
 ## 3\. Arhitektura rješenja i NLP metode
 
-Sustav je implementiran modularno u Pythonu (`src/`), razvijen i evaluiran u **Google Colabu**, a zatim zapakiran za **offline Windows x64 (Python 3.11 CPU)** okruženje. Projekt je razvijan iterativnim, agilnim pristupom kroz kratke cikluse prototipiranja i validacije u Google Colabu, provjere na uzorku označenih pogodaka i kalibracije pragova, te ponovnog testiranja i pakiranja za lokalno offline izvođenje na Windows računalu.&nbsp;
+Projekt je razvijen agilnim pristupom kroz ciklus prototipiranja i validacije u Google Colabu, provjere na uzorku označenih pogodaka i kalibracije pragova, te testiranja i pakiranja za lokalno offline izvođenje na Windows računalu. Sustav je implementiran modularno u Pythonu (`src/`), razvijen i evaluiran u **Google Colabu**, a zatim zapakiran za **offline Windows x64 (Python 3.11 CPU)** okruženje.&nbsp;
 
 ### Faze obrade (*Pipeline*):
 
