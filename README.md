@@ -50,7 +50,7 @@ Sustav je razvijen i validiran nad tri sintetska skupa internih akata na hrvatsk
 
 ## 3\. Arhitektura rješenja i NLP metode
 
-Sustav je implementiran modularno u Pythonu (`src/`), razvijen i evaluiran u **Google Colabu**, a zatim zapakiran za **offline Windows x64 (Python 3.11 CPU)** okruženje.
+Sustav je implementiran modularno u Pythonu (`src/`), razvijen i evaluiran u **Google Colabu**, a zatim zapakiran za **offline Windows x64 (Python 3.11 CPU)** okruženje. Projekt je razvijan iterativnim, agilnim pristupom kroz kratke cikluse prototipiranja i validacije u Google Colabu, provjere na uzorku označenih pogodaka i kalibracije pragova, te ponovnog testiranja i pakiranja za lokalno offline izvođenje na Windows računalu.&nbsp;
 
 ### Faze obrade (*Pipeline*):
 
@@ -107,7 +107,7 @@ Usporedba po COBIT 2019 domenama (Company 1 vs. Company 2):
 | **DSS** (*Management*) | 206 | **41,26 %** | **23,79 %** | **66,50 %** | **54,13 %** |
 | **MEA** (*Management*) | 109 | 56,88 % | 57,80 % | 77,98 % | 78,44 % |
 
-Najizraženije razlike između `Company 1` i `Company 2` vidljive su u operativno-implementacijskim domenama **BAI** (*Build, Acquire and Implement)* i **DSS** (*Deliver, Service and Support*, što približno odgovara strukturi nedostajućih procedura u `Company 2`.
+Najizraženije razlike između `Company 1` i `Company 2` vidljive su u operativno-implementacijskim domenama **BAI** (*Build, Acquire and Implement*) i **DSS** (*Deliver, Service and Support*), što približno odgovara strukturi nedostajućih procedura u `Company 2`.
 
 ---
 
@@ -202,7 +202,7 @@ python src/run_local.py --company demo
 
 ## 7\. Dodatno podešavanje i kalibracija
 
-**Dodatno podešavanje i kalibraciju sustava može se napraviti u Google Colabu**, koji ima, jednostavniji interaktivni pregled tablica i grafikona te već pripremljen radni tok. To se može napraviti **bez narušavanja postupka prijenosa na offline Windows računalo**, pod uvjetom da se pridržava nekoliko jasnih pravila.
+**Dodatno podešavanje i kalibracija sustava može se napraviti u Google Colabu** (koji ima, jednostavniji interaktivni pregled tablica i grafikona te već pripremljen radni tok) kroz kratke cikluse validacije, provjere na uzorku označenih pogodaka i kalibracije pragova, te ponovnog testiranja i pakiranja za lokalno offline izvođenje na Windows računalu. To se može napraviti **bez narušavanja postupka prijenosa na offline Windows računalo**, pod uvjetom da se pridržava nekoliko jasnih pravila.
 
 ### **Podešavanje u Colabu i što je sigurno mijenjati**
 
