@@ -6,7 +6,7 @@
 
 ## 1\. Opis problema i cilj projekta
 
-U reguliranim organizacijama uspostavljenost internih politika, procedura i odluka u skladu s važećim standardima i regulatornim okvirima (poput COBIT 2019, DORA-e, NIST-a ili GDPR-a) temeljni je preduvjet za učinkovito upravljanje IT rizicima. Ručna revizija usklađenosti tisuća stranica internih akata u odnosu na **1.202 referentne aktivnosti** okvira COBIT 2019 vremenski je zahtjevna i podložna previdima.
+U reguliranim organizacijama uspostavljenost internih politika, procedura i odluka u skladu s važećim standardima i regulatornim okvirima (poput COBIT 2019, DORA-e, NIST-a ili GDPR-a) temeljni je preduvjet za učinkovito upravljanje IT sustavom i rizicima koji proizlaze iz njegovog korištenja. Ručna revizija usklađenosti tisuća stranica internih akata u odnosu na **1.202 referentne aktivnosti** okvira COBIT 2019 vremenski je zahtjevna i podložna previdima.
 
 Cilj ovog projekta je razvoj lokalnog AI/NLP alata koji:
 
@@ -17,7 +17,7 @@ Cilj ovog projekta je razvoj lokalnog AI/NLP alata koji:
 5. Izvozi strukturirani revizorski izvještaj **`COBIT_2019_analiza_<skup>.xlsx`** s potpunom sljedivošću (izvorna datoteka, točna lokacija u dokumentu, izvorni tekst dokaza, metrike sličnosti i agregirani sažeci po praksama, ciljevima i domenama).  
 6. Omogućuje **100 % offline rad** na lokalnom računalu bez priključka na internet (čak i na “slabim” strojevima s 4 GB RAM-a), čime se štiti povjerljivost osjetljive korporativne dokumentacije.
 
-> **Važna metodološka napomena:** Visok rezultat semantičke sličnosti (*similarity score*) ne predstavlja automatsko revizorsko mišljenje. Rezultat sustava služi kao **podrška revizoru**, jer potpuna usklađenost zahtijeva da dokazni odlomak stvarno propisuje radnju, odgovornost ili kontrolu, a ne samo da općenito spominje srodnu temu.
+> **Važna metodološka napomena:** Rezultati semantičke sličnosti (*similarity score*) ne predstavljaju automatsko revizorsko mišljenje. Rezultatii sustava služe kao **podrška revizoru**. Budući da revizor može slektirati samo primjenjive ciljeve za određeni subjekt provjere, ciljani skup kontrola koje kompanija mora zadovoljiti prije pokretanja analize može se na taj način suziti samo na primjenjive kontrolne ciljeve i time samanjiti opseg analize.&nbsp;&nbsp;
 
 ---
 
@@ -34,8 +34,14 @@ Cilj ovog projekta je razvoj lokalnog AI/NLP alata koji:
 
 Sustav je razvijen i validiran nad tri sintetska skupa internih akata na hrvatskom jeziku:
 
-* **`company_1` (visoka pokrivenost):** `Korporativno_IT_upravljanje_SVE.docx` i `Operativno_IT_upravljanje_SVE.docx` — sveobuhvatni interni akti koji sustavno pokrivaju COBIT aktivnosti kroz sve domene.  
-* **`company_2` (djelomična pokrivenost):** `Korporativno_IT_upravljanje_5.pdf`, `Korporativno_IT_upravljanje_0d_1_do_3.docx`, `Operativno_IT_upravljanje_30_do_35.txt`, `Operativno_IT_upravljanje_0d_1_do_20.docx` — nepotpuni interni akti s manje propisanih aktivnosti (služi za provjeru osjetljivosti sustava i kontrolu lažno pozitivnih pogodaka).  
+* **`company_1` (visoka pokrivenost):** — interni akti koji pokrivaju COBIT aktivnosti.  
+  1. `Korporativno_IT_upravljanje_SVE.docx` i  
+  2. `Operativno_IT_upravljanje_SVE.docx`&nbsp;  
+* **`company_2` (djelomična pokrivenost):** — nepotpuni interni akti.  
+  1. `Korporativno_IT_upravljanje_5.pdf`,  
+  2. `Korporativno_IT_upravljanje_0d_1_do_3.docx`,  
+  3. `Operativno_IT_upravljanje_30_do_35.txt`,  
+  4. `Operativno_IT_upravljanje_0d_1_do_20.docx`&nbsp;  
 * **`demo` (brzi testni skup):** Podskup od 3 dokumenta (`.pdf`, `.docx`, `.txt`) za brzu verifikaciju ekstrakcije i demonstraciju rada u offline načinu.
 
 *(Napomena: Zbog autorskih prava ISACA-e, datoteka `COBIT_2019.xlsx` nije uključena u javni repozitorij; za lokalno pokretanje potrebno ju je smjestiti u korijensku mapu projekta.)*
@@ -73,7 +79,7 @@ Sustav je implementiran modularno u Pythonu (`src/`), razvijen i evaluiran u **G
 
 ### Evaluacija na uzorku \~200 COBIT aktivnosti&nbsp;
 
-Na stratificiranom uzorku od \~200 COBIT aktivnosti (`results/gold_standard_sample.csv`) provedena je evaluacija pragova u rasponu `0.50 – 0.85` (korak `0.01`)\[cite: 110\]:
+Na stratificiranom uzorku od \~200 COBIT aktivnosti (`results/gold_standard_sample.csv`) provedena je evaluacija pragova u rasponu `0.50 – 0.85` (korak `0.01`):
 
 | Prag (`threshold`) | Precision | Recall | F1-score | FPR (lažno pozitivni) | Napomena |
 | :---: | :---: | :---: | :---: | :---: | :---- |
@@ -107,7 +113,7 @@ Najizraženije razlike između `Company 1` i `Company 2` vidljive su u operativn
 
 ## 5\. Struktura repozitorija
 
-````
+```
 ├── README.md                                  # Dokumentacija projekta i pregled rezultata
 ├── LICENSE                                    # Licenca projekta
 ├── .gitignore                                 # Isključivanje velikih binarnih datoteka (.venv, modeli, cache)
@@ -139,55 +145,108 @@ Najizraženije razlike između `Company 1` i `Company 2` vidljive su u operativn
 │       └── offline_demo_pokretanje.png        # Dokaz izvođenja na lokalnom Windows računalu bez mreže
 └── presentation/
     └── Projekt_NLP_4_Prezentacija.pdf         # Prezentacija projekta
-```[cite: 88, 125]
+
+```
 
 ---
 
-## 6. Preuzimanje modela i upute za pokretanje
+## 6\. Preuzimanje modela i upute za pokretanje
 
 ### Embedding model
-Zbog veličine datoteka modela (`~471 MB`), težine modela nisu pohranjene izravno u Git repozitoriju. Model je javno dostupan na Hugging Face Hubu:
-* **Model ID:** [`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)[cite: 88]
 
-Za offline rad model se jednokratno preuzima i sprema u lokalnu mapu `models/paraphrase-multilingual-MiniLM-L12-v2/`, nakon čega se učitava isključivo s diska (`local_files_only=True`) uz varijable okruženja `HF_HUB_OFFLINE=1` i `TRANSFORMERS_OFFLINE=1`[cite: 101, 125].
+Zbog veličine datoteka modela (`~471 MB`), težine modela nisu pohranjene izravno u Git repozitoriju. Model je javno dostupan na Hugging Face Hubu:
+
+* **Model ID:** `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`
+
+Za offline rad model se jednokratno preuzima i sprema u lokalnu mapu `models/paraphrase-multilingual-MiniLM-L12-v2/`, nakon čega se učitava isključivo s diska (`local_files_only=True`) uz varijable okruženja `HF_HUB_OFFLINE=1` i `TRANSFORMERS_OFFLINE=1`.
 
 ### Lokalna instalacija i pokretanje (Python 3.11+)
 
 1. **Kloniranje repozitorija i instalacija ovisnosti:**
-   ```bash
-   git clone [https://github.com/](https://github.com/)<vase-korisnicko-ime>/COBIT-2019-NLP-Compliance-Analyzer.git
-   cd COBIT-2019-NLP-Compliance-Analyzer
-   python -m venv .venv
-   # Windows:
-   .venv\Scripts\activate
-   pip install -r requirements.txt
-   ```[cite: 88, 125]
+
+```sh
+git clone https://github.com/<vase-korisnicko-ime>/COBIT-2019-NLP-Compliance-Analyzer.git
+cd COBIT-2019-NLP-Compliance-Analyzer
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+pip install -r requirements.txt
+```
 
 2. **Preuzimanje modela za lokalni offline rad (dok postoji pristup internetu):**
-   ```bash
-   python -c "from sentence_transformers import SentenceTransformer; m = SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', device='cpu'); m.save('models/paraphrase-multilingual-MiniLM-L12-v2')"
-   ```[cite: 101]
+
+```sh
+python -c "from sentence_transformers import SentenceTransformer; m = SentenceTransformer('sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2', device='cpu'); m.save('models/paraphrase-multilingual-MiniLM-L12-v2')"
+```
 
 3. **Pokretanje jediničnih i integracijskih testova:**
-   ```bash
-   python -m compileall src tests
-   pytest -v tests
-   ```[cite: 125]
+
+```sh
+python -m compileall src tests
+pytest -v tests
+```
 
 4. **Pokretanje analize nad odabranim skupom dokumenata:**
-   ```bash
-   python src/run_local.py --company demo
-   ```[cite: 88, 125]
-   *(Detaljne upute za izradu potpunog offline Windows Python 3.11 `wheelhouse` instalacijskog paketa bez pristupa internetu nalaze se u `docs/Upute_za_offline_implementaciju.pdf`[cite: 88, 125].)*
+
+```sh
+python src/run_local.py --company demo
+```
+
+*(Detaljne upute za izradu potpunog offline Windows Python 3.11 wheelhouse instalacijskog paketa bez pristupa internetu nalaze se u `docs/Off_Line_implementacija_Projekt_NLP_4.pdf`.)*
 
 ---
 
-## 7. Ograničenja i smjernice za daljnji razvoj
+## 7\. Dodatno podešavanje i kalibracija
 
-* **Potreba za revizorskom verifikacijom:** Semantička sličnost prepoznaje tematsku i značenjsku bliskost, ali ne zamjenjuje stručnu prosudbu revizora (osobito kod uvjetnih formulacija, iznimki i organizacijskih uloga).
-* **Skenirani PDF dokumenti:** PDF datoteke bez tekstualnog sloja sustav automatski detektira i označava statusom `OCR_REQUIRED` u listu `Errors_Warnings`, dok se sam OCR provodi kao zasebna predobradna faza.
-* **Višečlani dokazi:** Ako je pojedina COBIT aktivnost pokrivena tek kombinacijom pravila iz više odvojenih odlomaka ili dokumenata, pojedinačni segment može dobiti ocjenu `DJELOMIČNO` umjesto `POKRIVENO`.
-* **Proširivost:** Modularna struktura i YAML konfiguracija omogućuju jednostavnu primjenu istog *pipelinea* na druge regulatorne okvire (npr. DORA, ISO/IEC 27001, NIST CSF, GDPR) zamjenom referentne tablice zahtjeva.
-````
+**Dodatno podešavanje i kalibraciju sustava može se napraviti u Google Colabu**, koji ima, jednostavniji interaktivni pregled tablica i grafikona te već pripremljen radni tok. To se može napraviti **bez narušavanja postupka prijenosa na offline Windows računalo**, pod uvjetom da se pridržava nekoliko jasnih pravila.
+
+### **Podešavanje u Colabu i što je sigurno mijenjati**
+
+U projektu (Projekt\_NLP\_4) već je postavljena korektna arhitektura: konfiguracija je odvojena u project/config/config.yaml, a logika u modularnim .py datotekama u project/src/ i project/tests/.
+
+* **Sigurno je mijenjati pragove i parametre klasifikacije:** Vrijednosti covered\_threshold, partial\_threshold i manual\_review\_margin u config.yaml (te pozive run\_company\_analysis) se može testirati i kalibrirati u Colabu koliko god puta se želi. Kada se pronađe dobre vrijednosti, upiše ih se u config.yaml i one se prenose u offline paket.  
+* **Sigurno je dorađivati logiku u project/src/ i project/tests/:** Ako se u Colabu doradi regularne izraze za negacije/obveze, segmentaciju ili testove, **ključno je da se promjene zapišu** u **.py datoteke na Google Driveu** (nikako da ostanu samo u Jupyter ćelijama) i da s ponovno pokrene pytest.  
+* **Sigurno je osvježiti project/cache\_colab/:** Ako se ponovno izračuna embeddings nad istim modelom (paraphrase-multilingual-MiniLM-L12-v2) i istim ulazima, ažurirani cache\_colab se može prenijeti na lokalno računalo i koristiti za ubrzanje.
+
+### **Što se NE smije narušiti da prijenos na offline Windows ostane čist**
+
+* **Putanje u kodu:** Nikada nemojte u .py datoteke u project/src/ ili project/tests/ pisati hardkodirane putanje poput /content/... ili C:\\... — uvijek koristite pathlib.Path i relativne putanje u odnosu na korijen projekta/konfiguraciju.  
+* **Lokalni embedding model:** Mapa project/models/paraphrase-multilingual-MiniLM-L12-v2 mora ostati kompletna i učitljiva uz local\_files\_only=True bez pristupa mreži.  
+* **Ovisnosti i verzije paketa:** Nemojte u project/src/ uvoziti nove egzotične biblioteke koje nisu dodane u requirements-win311.in i uključene u Windows Python 3.11 *wheelhouse* (wheels-win311-cpu).  
+* **Postavke za 4 GB RAM-a na ciljnom računalu:** Prije konačnog pakiranja ili pokretanja na slabijem Windows računalu, u config.yaml postavite memorijski štedljive vrijednosti za runtime i retrieval (npr. batch\_size: 4, query\_block\_size: 25, document\_block\_size: 250, torch\_num\_threads: 2).
+
+### **Preporučeni redoslijed rada (Colab → Offline Windows)**
+
+1. **U Colabu:** Označite gold\_standard\_sample.csv (\~200 redaka), izračunajte metrike za (nove)  pragove 0.65–0.80 (uz fokus na smanjenje lažno pozitivnih rezultata kod company\_2 i jasniju razliku prema company\_1), zapišite odabrane pragove u project/config/config.yaml i ponovno pokrenite analizu za company\_1 i company\_2.  
+2. **Provjera na Driveu:** Uvjerite se da su sve .py datoteke u project/src/ i project/tests/ ažurirane i da testovi prolaze, te po želji osvježite project/cache\_colab/.  
+3. **Prijenos i pakiranje na Windows:** Preuzmite mapu Projekt\_NLP\_4 na računalo, prilagodite config.yaml za 4 GB RAM-a, dodajte run\_local.py, verify\_offline.py i .bat skripte, napravite Windows Python 3.11 *wheelhouse* na računalu s internetom, generirajte manifest\_sha256.csv te sve provjerite i pokrenite offline.
+
+---
+
+## 8\. Ograničenja i smjernice za daljnji razvoj
+
+* **Potreba za revizorskom verifikacijom:** Semantička sličnost prepoznaje tematsku i značenjsku bliskost, ali ne zamjenjuje stručnu prosudbu revizora (osobito kod uvjetnih formulacija, iznimki i organizacijskih uloga).  
+* **Skenirani PDF dokumenti:** PDF datoteke bez tekstualnog sloja sustav automatski detektira i označava statusom `OCR_REQUIRED` u listu `Errors_Warnings`, dok se sam OCR provodi kao zasebna predobradna faza.  
+* **Višečlani dokazi:** Ako je pojedina COBIT aktivnost pokrivena tek kombinacijom pravila iz više odvojenih odlomaka ili dokumenata, pojedinačni segment može dobiti ocjenu `DJELOMIČNO` umjesto `POKRIVENO`.  
+* **Proširivost:** Modularna struktura i YAML konfiguracija omogućuju jednostavnu primjenu istog *pipelinea* na druge regulatorne okvire (npr. DORA, ISO/IEC 27001, NIST, GDPR) zamjenom referentne tablice zahtjeva.
+
+Uzimajući u obzir postojeća ograničenja (potreba za revizorskom verifikacijom, zasebna obrada skeniranih PDF-ova, ocjenjivanje višečlanih dokaza te oslanjanje na YAML konfiguraciju), logičan idući korak je **razvoj interaktivnog web-sučelja za revizore (Human-in-the-Loop) uz automatiziranu obradu dokumenata i agregaciju dokaza**.&nbsp;
+
+### Grafičko korisničko sučelje (GUI) i "Human-in-the-Loop" verifikacija&nbsp;
+
+* **Preglednik za revizore (Audit Dashboard):** Umjesto rada isključivo s tablicama (`Errors_Warnings`), **web-sučelje** (npr. u Streamlit-u, Reactu ili sličnom alatu) omogućilo bi revizorima brzi pregled dodijeljenih ocjena (`POKRIVENO`, `DJELOMIČNO`) uz izravan prikaz pronađenog odlomka u izvornom PDF dokumentu.  
+* **Ručno potvrđivanje i nadjačavanje (Override):** Mogućnost da revizor **jednim klikom** potvrdi procjenu sustava ili promijeni ocjenu (npr. kod uvjetnih formulacija i iznimki) uz unos kratkog obrazloženja i **automatski zapis u revizijski trag (*audit trail*)**.  
+* **Upravljanje konfiguracijom kroz sučelje:** Umjesto ručnog uređivanja YAML datoteka, sučelje može nuditi **vizualni odabir regulatornog okvira** (COBIT, DORA, ISO/IEC 27001, GDPR) i učitavanje referentnih tablica zahtjeva.
+
+### Napredna obrada teksta i agregacija dokaza&nbsp;
+
+* **Automatska integracija OCR modula:** Ugradnja besplatnih (npr. Tesseract) ili komercijalnih OCR alata izravno u *pipeline* kako bi se datoteke označene kao `OCR_REQUIRED` automatski obradile bez potrebe za zasebnom ručnom predobradom.  
+* **Agregacija višečlanih dokaza (Multi-hop / RAG pristup):** Uvođenje logike koja grupira sve odlomke iz različitih dokumenata povezane s istom COBIT aktivnošću te koristi **veliki jezični model (LLM)** za sintezu i procjenu pokrivenosti na razini cijelog skupa dokaza, čime se rješava problem lažne ocjene `DJELOMIČNO`.  
+* **Detekcija kontradikcija:** Proširenje modela da prepozna situacije u kojima jedan dokument propisuje određenu mjeru, a drugi navodi iznimku koja je poništava.
+
+### Integracije i izvještavanje&nbsp;
+
+* **Automatsko generiranje revizijskih izvješća:** Izvoz rezultata provjere (uključujući revizorske komentare i poveznice na dokaze) u strukturirane formate poput Worda (.docx), PDF-a ili Excela spremne za predaju upravi ili regulatorima.  
+* **Povezivanje s repozitorijima dokumenata:** Izravna integracija sa sustavima za upravljanje dokumentima (npr. SharePoint, Confluence, Google Drive) kako bi sustav sam povlačio najnovije verzije politika i procedura te pratio promjene kroz vrijeme.
 
 &nbsp;
